@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#700d0b">
+  <title>Потапович Владимир Владимирович — интерактивный плакат</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="poster-wrap" aria-label="Интерактивный плакат о Потаповиче Владимире Владимировиче">
+    <img class="poster" src="фон.png" alt="Плакат о Потаповиче Владимире Владимировиче">
+    <div id="hotspots" class="hotspots" aria-label="Разделы плаката"></div>
+  </main>
+
+  <dialog id="section-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-card">
+      <header class="dialog-header">
+        <div><p class="eyebrow">Потапович Владимир Владимирович</p><h1 id="dialog-title"></h1></div>
+        <button class="close-button" type="button" aria-label="Закрыть окно">×</button>
+      </header>
+      <div id="dialog-content" class="dialog-content"></div>
+    </div>
+  </dialog>
+  <script src="section-text.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
