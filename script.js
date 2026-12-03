@@ -21,7 +21,7 @@ const sections = [
   },
   {
     title: "Газеты о нём", folder: "Газеты о нем",
-    files: ["Газеты о нем/IMG_20240126_162632.jpg", "Газеты о нем/IMG_20240213_124150.jpg", "Газеты о нем/IMG_20240213_124201.jpg", "Газеты о нем/IMG_20240213_124623.png", "Газеты о нем/IMG_20240213_124226.png", "Газеты о нем/Потапович 02.jpg", ],
+    files: ["Газеты о нем/IMG_20240126_162632.jpg", "Газеты о нем/IMG_20240213_124150.jpg", "Газеты о нем/IMG_20240213_124201.jpg", "Газеты о нем/IMG_20240213_124623.png", "Газеты о нем/IMG_20240213_124226.png", "Газеты о нем/Потапович 02.jpg"],
     area: [77.2, 37, 96.8, 46.5]
   },
   {
@@ -124,6 +124,7 @@ function addCarousel(images, captionForImage = () => "") {
   frame.className = "carousel-frame";
   const image = document.createElement("img");
   image.alt = "";
+  image.decoding = "async";
   frame.append(image);
   const previous = document.createElement("button");
   previous.className = "slide-arrow slide-previous";
@@ -159,20 +160,28 @@ function addCarousel(images, captionForImage = () => "") {
   dialogContent.append(figure);
 
   let index = 0;
+  let changeToken = 0;
   const show = (newIndex) => {
     index = (newIndex + images.length) % images.length;
     const source = images[index];
-    if (!image.getAttribute("src")) {
+    const token = ++changeToken;
+    const updateImage = () => {
+      if (token !== changeToken) return;
+      image.classList.add("is-changing");
+      image.onload = () => {
+        if (token === changeToken) requestAnimationFrame(() => image.classList.remove("is-changing"));
+      };
+      image.onerror = () => {
+        if (token === changeToken) image.classList.remove("is-changing");
+      };
       image.src = source;
+    };
+    if (!image.getAttribute("src")) {
+      updateImage();
     } else if (image.getAttribute("src") !== source) {
       const preload = new Image();
-      preload.onload = () => {
-        image.classList.add("is-changing");
-        window.setTimeout(() => {
-          image.src = source;
-          requestAnimationFrame(() => image.classList.remove("is-changing"));
-        }, 110);
-      };
+      preload.onload = updateImage;
+      preload.onerror = updateImage;
       preload.src = source;
     }
     caption.textContent = captionForImage(images[index]);
@@ -187,6 +196,17 @@ function addCarousel(images, captionForImage = () => "") {
   };
   previous.addEventListener("click", () => show(index - 1));
   next.addEventListener("click", () => show(index + 1));
+  let touchStartX = null;
+  frame.addEventListener("touchstart", (event) => {
+    if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  frame.addEventListener("touchend", (event) => {
+    if (touchStartX === null || !event.changedTouches.length) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(deltaX) < 45 || images.length < 2) return;
+    show(index + (deltaX < 0 ? 1 : -1));
+  }, { passive: true });
   activeCarousel = { show, images };
   show(0);
 }
