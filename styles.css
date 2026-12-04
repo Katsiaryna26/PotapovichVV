@@ -59,5 +59,6 @@ h1 { margin: 0; font-size: clamp(22px, 4vw, 32px); line-height: 1.12; }
 .file-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e7d5b5; border-radius: 12px; background: #fffdf8; }
 .file-name { overflow-wrap: anywhere; font: 15px/1.4 system-ui, sans-serif; }
 .section-video { display: block; width: 100%; max-height: 45vh; margin: 0 0 18px; border-radius: 12px; background: #160b09; }
+.video-caption { margin: -8px 0 20px; color: #5d4938; font: 14px/1.5 system-ui, sans-serif; }
 @media (max-width: 560px) { .dialog-header { padding: 16px; } .dialog-content { padding: 16px; } .file-item { align-items: flex-start; flex-direction: column; } .carousel { padding: 7px; } .carousel-frame { height: 36vh; min-height: 200px; } .slide-arrow { width: 40px; height: 40px; } .slide-previous { left: 8px; } .slide-next { right: 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
